@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Fitpal",
+    "slug": "fitpal",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "fitpal",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.adexcodez.fitpal",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.adexcodez.fitpal",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      "expo-status-bar",
+      "expo-font",
+      "@react-native-vector-icons/ionicons"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "1da84d7d-c846-4a00-b306-b93c21cd7505"
+      }
+    },
+    "owner": "adnatecodes"
+  }
+}

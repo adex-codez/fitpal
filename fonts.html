@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serif and sans pairings</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,0..100,0..1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Young+Serif&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300..800&display=swap');
+
+:root{--sub:var(--muted-foreground)}
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{max-width:760px;color:var(--foreground)}
+
+.h1{font-family:var(--font-sans);font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:2px 0 8px}
+.lead{font-size:14px;line-height:1.6;color:var(--sub);margin:0;max-width:62ch}
+.lead + .lead{margin-top:6px}
+
+.pair{margin-top:32px}
+.pair-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.pair-name{margin:0;font-weight:400;line-height:1.1;letter-spacing:0}
+.n1{font-size:25px;font-weight:600}
+.n2{font-family:var(--font-sans);font-size:18px;font-weight:750;letter-spacing:-.015em}
+.p-plus{font-family:var(--font-sans);font-size:15px;color:var(--sub);font-weight:500}
+.pair-mood{font-size:12.5px;color:var(--sub);margin:0}
+.p3 .n1{font-weight:400;font-size:24px}
+
+.spec{
+  margin-top:10px;
+  background:var(--paper);
+  color:var(--ink);
+  border-radius:var(--radius,14px);
+  padding:22px;
+  border:1px solid color-mix(in oklab, var(--ink) 9%, transparent);
+}
+.sp-head{
+  font-family:var(--serif);
+  font-size:37px;
+  line-height:1.04;
+  letter-spacing:-.015em;
+  margin:0 0 20px;
+  max-width:15ch;
+}
+.sp-grid{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:end}
+@media (max-width:560px){.sp-grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+.sp-big{
+  font-family:var(--serif);
+  font-size:58px;
+  line-height:.92;
+  letter-spacing:-.02em;
+  font-weight:600;
+}
+.sp-cap{
+  font-family:var(--sans);
+  font-size:11.5px;
+  color:color-mix(in oklab, var(--ink) 64%, transparent);
+  margin-top:7px;
+  line-height:1.3;
+}
+.sp-panel{border-left:1px solid color-mix(in oklab, var(--ink) 12%, transparent);padding-left:22px}
+@media (max-width:560px){.sp-panel{border-left:0;padding-left:0}}
+.sp-title{font-family:var(--sans);font-size:13.5px;font-weight:700;margin:0 0 4px;letter-spacing:-.005em}
+.sp-copy{
+  font-family:var(--sans);
+  font-size:13.5px;
+  line-height:1.55;
+  margin:0 0 13px;
+  color:color-mix(in oklab, var(--ink) 82%, transparent);
+  max-width:40ch;
+}
+.sp-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.chip{
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+  background:var(--tint);
+  color:var(--ink);
+  white-space:nowrap;
+}
+.cta{
+  font-family:var(--sans);
+  font-size:12.5px;
+  font-weight:750;
+  color:#fff;
+  background:var(--action);
+  padding:9px 15px;
+  border-radius:11px;
+  margin-left:auto;
+  letter-spacing:.005em;
+  white-space:nowrap;
+}
+
+/* Fraunces settings */
+.p1 .sp-head,.p1 .sp-big{font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
+.p1 .n1{font-variation-settings:"opsz" 40,"SOFT" 100,"WONK" 1}
+/* Newsreader settings */
+.p2 .sp-head{font-weight:500;font-size:39px;letter-spacing:-.02em;font-variation-settings:"opsz" 72}
+.p2 .sp-big{font-weight:500;font-variation-settings:"opsz" 72}
+.p2 .n1{font-weight:500;font-variation-settings:"opsz" 40}
+/* Young Serif settings */
+.p3 .sp-head{font-weight:400;font-size:33px;line-height:1.08}
+.p3 .sp-big{font-weight:400;font-size:54px}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:11px 26px;margin-top:13px;padding:0 2px}
+@media (max-width:600px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h4{font-family:var(--font-sans);font-size:11.5px;font-weight:750;color:var(--foreground);margin:0 0 2px;letter-spacing:.005em}
+.notes p{font-size:12px;line-height:1.55;color:var(--sub);margin:0;max-width:46ch}
+
+.close{margin:30px 0 6px;font-size:13px;line-height:1.6;color:var(--sub);max-width:62ch}
+.close b{color:var(--foreground);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1 class="h1">Three serif and sans pairings</h1>
+  <p class="lead">Serif carries the voice and the big numbers. Sans carries the interface. Each specimen sits in the palette it was matched with last round, so you can judge the pair where it will live.</p>
+  <p class="lead">All six families are open source on Google Fonts. Each page loads only the weights shown.</p>
+
+  <!-- 1 -->
+  <article class="pair p1">
+    <header class="pair-h">
+      <h2 class="pair-name">
+        <span class="n1" style="font-family:'Fraunces',Georgia,serif">Fraunces</span>
+        <span class="p-plus">+</span>
+        <span class="n2" style="font-family:'Onest',system-ui,sans-serif">Onest</span>
+      </h2>
+      <p class="pair-mood">Warm, human, a coach who knows your name.</p>
+    </header>
+
+    <div class="spec" style="--paper:#FFF6EE;--ink:#2B1B2C;--action:#D13A0D;--tint:#FFE6A6;--serif:'Fraunces',Georgia,serif;--sans:'Onest',system-ui,sans-serif">
+      <div class="sp-head">Small wins, every single day.</div>
+      <div class="sp-grid">
+        <div>
+          <div class="sp-big">72%</div>
+          <div class="sp-cap">of today's move goal</div>
+        </div>
+        <div class="sp-panel">
+          <div class="sp-title">Lower body strength</div>
+          <p class="sp-copy">Four moves, three rounds, 45 seconds of rest. You've got this, Rae.</p>
+          <div class="sp-row">
+            <span class="chip">32 min</span>
+            <span class="chip">4 exercises</span>
+            <span class="cta">Start workout</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div><h4>Serif role</h4><p>Fraunces at opsz 144, weight 600, SOFT 100, WONK 1. Headlines, hero numbers, celebratory screens.</p></div>
+      <div><h4>Sans role</h4><p>Onest at 400 and 700 for every label, paragraph, chip and button. It stays legible down to 11px.</p></div>
+      <div><h4>Use it when</h4><p>Habit building and coaching, where the app should feel like a person. Shown with Sunrise Sprint.</p></div>
+      <div><h4>Watch out</h4><p>Fraunces has four axes. Pin opsz and SOFT in your type tokens or headings drift between screens.</p></div>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="pair p2">
+    <header class="pair-h">
+      <h2 class="pair-name">
+        <span class="n1" style="font-family:'Newsreader',Georgia,serif">Newsreader</span>
+        <span class="p-plus">+</span>
+        <span class="n2" style="font-family:'Schibsted Grotesk',system-ui,sans-serif">Schibsted Grotesk</span>
+      </h2>
+      <p class="pair-mood">Editorial and precise, a training log with a byline.</p>
+    </header>
+
+    <div class="spec" style="--paper:#EEF4FF;--ink:#0A1F35;--action:#2B4EFF;--tint:#BDEFF5;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif">
+      <div class="sp-head">Interval day. Hold the pace.</div>
+      <div class="sp-grid">
+        <div>
+          <div class="sp-big">4:32</div>
+          <div class="sp-cap">average split per km</div>
+        </div>
+        <div class="sp-panel">
+          <div class="sp-title">Threshold intervals</div>
+          <p class="sp-copy">Six rounds of 400 meters at threshold pace. Walk 90 seconds between rounds.</p>
+          <div class="sp-row">
+            <span class="chip">6 rounds</span>
+            <span class="chip">400 m</span>
+            <span class="cta">Start workout</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div><h4>Serif role</h4><p>Newsreader at opsz 72, weight 500. Headlines, session titles, split times. Its italic is good for a single accent word.</p></div>
+      <div><h4>Sans role</h4><p>Schibsted Grotesk at 400 and 700 for charts, labels, buttons and body copy. Tight apertures hold up on dense stat screens.</p></div>
+      <div><h4>Use it when</h4><p>Training plans, metrics and endurance, where the app should read like a serious journal. Shown with Deep End.</p></div>
+      <div><h4>Watch out</h4><p>Newsreader invites long reading. Keep paragraphs in the sans so a plan stays scannable at a glance.</p></div>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="pair p3">
+    <header class="pair-h">
+      <h2 class="pair-name">
+        <span class="n1" style="font-family:'Young Serif',Georgia,serif">Young Serif</span>
+        <span class="p-plus">+</span>
+        <span class="n2" style="font-family:'Funnel Sans',system-ui,sans-serif">Funnel Sans</span>
+      </h2>
+      <p class="pair-mood">Loud and juicy, the friend who drags you to class.</p>
+    </header>
+
+    <div class="spec" style="--paper:#FFF1F6;--ink:#22101D;--action:#D6116E;--tint:#DDF7A6;--serif:'Young Serif',Georgia,serif;--sans:'Funnel Sans',system-ui,sans-serif">
+      <div class="sp-head">Sweat now. Smoothie later.</div>
+      <div class="sp-grid">
+        <div>
+          <div class="sp-big">480</div>
+          <div class="sp-cap">kcal burned today</div>
+        </div>
+        <div class="sp-panel">
+          <div class="sp-title">Streak challenge</div>
+          <p class="sp-copy">Beat your streak and bring a friend. You both get the badge.</p>
+          <div class="sp-row">
+            <span class="chip">12 days</span>
+            <span class="chip">2 friends</span>
+            <span class="cta">Start workout</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div><h4>Serif role</h4><p>Young Serif at 400 only, 28px and up. Big statements and numbers, with size doing all the emphasis work.</p></div>
+      <div><h4>Sans role</h4><p>Funnel Sans from 400 to 750 for all UI. Squared terminals feel modern next to Young Serif's thick strokes.</p></div>
+      <div><h4>Use it when</h4><p>Challenges, streaks and social, where the app should feel like a friend. Shown with Berry Punch.</p></div>
+      <div><h4>Watch out</h4><p>One weight and no italic. Never set long copy or small labels in Young Serif.</p></div>
+    </div>
+  </article>
+
+  <p class="close"><b>One rule for all three.</b> Put the serif where a moment should land. Keep the sans on everything a person has to read, scan or tap.</p>
+
+</div>
+</body>
+</html>

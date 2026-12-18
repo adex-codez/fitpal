@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "uniwind";
+
+@import "heroui-native/styles";
+
+/* End-user path: heroui-native lives in the project's node_modules, one
+   level up from this src/global.css file. */
+@source '../node_modules/heroui-native/lib';
+
+@theme {
+  --font-normal: "Poppins_400Regular";
+  --font-medium: "Poppins_500Medium";
+  --font-semibold: "Poppins_600SemiBold";
+  --font-bold: "Poppins_700Bold";
+}

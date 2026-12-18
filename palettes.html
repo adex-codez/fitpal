@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout app palettes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400..800&display=swap');
+
+:root{
+  --sub:var(--muted-foreground);
+  --font-display:"Bricolage Grotesque","Manrope",system-ui,sans-serif;
+  --font-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+*{box-sizing:border-box}
+body{margin:0}
+.wrap{font-family:var(--font-body);color:var(--foreground);padding:0;max-width:760px}
+
+.h1{font-family:var(--font-display);font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:2px 0 8px}
+.lead{font-size:14px;line-height:1.6;color:var(--sub);margin:0;max-width:60ch}
+.lead + .lead{margin-top:6px}
+
+.pal{margin-top:30px}
+.pal-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.pal-name{font-family:var(--font-display);font-size:19px;font-weight:750;letter-spacing:-.015em;margin:0}
+.pal-mood{font-size:12.5px;color:var(--sub);margin:0}
+
+.grid{display:grid;grid-template-columns:288px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:660px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.phone{
+  background:var(--canvas);
+  border-radius:22px;
+  padding:16px;
+  border:1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+  font-size:12px;
+}
+.top{display:flex;align-items:center;justify-content:space-between}
+.hello{font-size:10.5px;color:var(--sub);line-height:1.3}
+.who{font-family:var(--font-display);font-size:14.5px;font-weight:750;color:var(--ink);line-height:1.2}
+.avatar{width:29px;height:29px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:800;letter-spacing:.02em}
+
+.ringrow{display:flex;align-items:center;gap:14px;margin:15px 0 14px}
+.ringwrap{position:relative;width:84px;height:84px;flex:none}
+.ringwrap svg{display:block;transform:rotate(-90deg)}
+.ringc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringc b{font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--ink);line-height:1}
+.ringc span{font-size:9px;color:var(--sub);letter-spacing:.04em}
+.goal{min-width:0}
+.goal h4{margin:0 0 3px;font-size:12px;font-weight:750;color:var(--ink)}
+.goal p{margin:0;font-size:11px;color:var(--sub);line-height:1.45}
+.goal p b{color:var(--ink);font-weight:750}
+
+.card{background:var(--surface);border-radius:16px;padding:12px}
+.card h3{margin:0;font-family:var(--font-display);font-size:13.5px;font-weight:750;color:var(--ink);letter-spacing:-.01em}
+.chips{display:flex;gap:6px;margin:8px 0 11px;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;color:var(--ink);background:color-mix(in oklab, var(--accent) 30%, var(--surface))}
+.cta{display:block;width:100%;border:0;border-radius:12px;padding:10px 12px;background:var(--primary);color:#fff;font-family:var(--font-body);font-size:12.5px;font-weight:750;letter-spacing:.005em;cursor:default}
+
+.stats{display:flex;gap:8px;margin-top:10px}
+.stat{flex:1;min-width:0;background:color-mix(in oklab, var(--health) 13%, var(--surface));border-radius:12px;padding:8px 9px}
+.stat b{display:block;font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--ink);line-height:1.1}
+.stat span{display:flex;align-items:center;gap:4px;font-size:9.5px;color:var(--sub);margin-top:2px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--health);flex:none}
+
+.nav{display:flex;justify-content:space-between;margin-top:13px;padding-top:10px;border-top:1px solid color-mix(in oklab, var(--ink) 12%, transparent)}
+.nav span{font-size:10px;font-weight:700;color:var(--sub)}
+.nav span.on{color:var(--primary)}
+
+.sw{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid color-mix(in oklab, var(--foreground) 8%, transparent)}
+.sw:last-child{border-bottom:0}
+.chipc{width:26px;height:26px;border-radius:8px;border:1px solid color-mix(in oklab, var(--foreground) 12%, transparent)}
+.role{font-size:12px;font-weight:700;color:var(--foreground);line-height:1.25}
+.role small{display:block;font-weight:400;font-size:10.5px;color:var(--sub);margin-top:1px}
+.hex{font-size:10.5px;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
+.note{font-size:12px;line-height:1.65;color:var(--sub);margin:11px 0 0;max-width:52ch}
+.note b{color:var(--foreground);font-weight:700}
+.close{margin-top:28px;margin-bottom:6px;max-width:64ch;font-size:13px}
+.vs{margin:0;padding:0;list-style:none;display:grid;gap:6px;margin-top:8px}
+.vs li{font-size:12.5px;line-height:1.55;color:var(--sub)}
+.vs li b{color:var(--foreground);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1 class="h1">Three palettes for a workout app</h1>
+  <p class="lead">Same layout, same type, three temperatures. Every palette covers canvas, ink, action, reward and health data, and the contrast figures below are measured on the real pairings, not estimated.</p>
+  <p class="lead">Type stays fixed across all three (Bricolage Grotesque for display, Manrope for UI) so color is the only variable.</p>
+
+  <!-- SUNRISE SPRINT -->
+  <article class="pal">
+    <header class="pal-h">
+      <h2 class="pal-name">Sunrise Sprint</h2>
+      <p class="pal-mood">Warm, optimistic, first light on the pavement.</p>
+    </header>
+    <div class="grid">
+
+      <div class="phone" style="--canvas:#FFF6EE;--surface:#FFFFFF;--ink:#2B1B2C;--sub:#7B6270;--primary:#D13A0D;--accent:#FFB627;--health:#0B7D70">
+        <div class="top">
+          <div>
+            <div class="hello">Good morning</div>
+            <div class="who">Rae</div>
+          </div>
+          <div class="avatar">R</div>
+        </div>
+
+        <div class="ringrow">
+          <div class="ringwrap">
+            <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+              <circle cx="42" cy="42" r="36" fill="none" stroke="#2B1B2C" stroke-opacity="0.1" stroke-width="9"/>
+              <circle cx="42" cy="42" r="36" fill="none" stroke="#D13A0D" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="162.9 226.2"/>
+            </svg>
+            <div class="ringc"><b>72%</b><span>of goal</span></div>
+          </div>
+          <div class="goal">
+            <h4>Daily move</h4>
+            <p><b>4,820</b> steps</p>
+            <p>6,500 goal</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Lower body strength</h3>
+          <div class="chips"><span class="chip">32 min</span><span class="chip">4 exercises</span></div>
+          <button class="cta">Start workout</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>12</b><span><i class="dot"></i>day streak</span></div>
+          <div class="stat"><b>480</b><span><i class="dot"></i>kcal burned</span></div>
+        </div>
+
+        <div class="nav"><span class="on">Today</span><span>Train</span><span>You</span></div>
+      </div>
+
+      <div>
+        <div class="sw">
+          <div class="chipc" style="background:#FFF6EE"></div>
+          <div class="role">Canvas<small>App background, every screen</small></div>
+          <div class="hex">#FFF6EE</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#FFFFFF"></div>
+          <div class="role">Surface<small>Cards, sheets, inputs</small></div>
+          <div class="hex">#FFFFFF</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#2B1B2C"></div>
+          <div class="role">Ink<small>Headlines, numbers, body</small></div>
+          <div class="hex">#2B1B2C</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#7B6270"></div>
+          <div class="role">Muted<small>Secondary copy, captions</small></div>
+          <div class="hex">#7B6270</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#D13A0D"></div>
+          <div class="role">Action<small>Buttons, progress, active tab</small></div>
+          <div class="hex">#D13A0D</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#FFB627"></div>
+          <div class="role">Reward<small>Badges, streaks, milestones</small></div>
+          <div class="hex">#FFB627</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#0B7D70"></div>
+          <div class="role">Health<small>Recovery, heart rate, calories</small></div>
+          <div class="hex">#0B7D70</div>
+        </div>
+        <p class="note"><b>Tangerine is effort, marigold is reward, teal only ever means body data.</b> White on tangerine hits 4.86:1 for the button label. Ink on marigold hits 9.24:1, so celebration surfaces can stay bright and still carry dark text.</p>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- DEEP END -->
+  <article class="pal">
+    <header class="pal-h">
+      <h2 class="pal-name">Deep End</h2>
+      <p class="pal-mood">Cool water, clean air, a little electric.</p>
+    </header>
+    <div class="grid">
+
+      <div class="phone" style="--canvas:#EEF4FF;--surface:#FFFFFF;--ink:#0A1F35;--sub:#516A87;--primary:#2B4EFF;--accent:#16C4D6;--health:#007E5C">
+        <div class="top">
+          <div>
+            <div class="hello">Good morning</div>
+            <div class="who">Rae</div>
+          </div>
+          <div class="avatar">R</div>
+        </div>
+
+        <div class="ringrow">
+          <div class="ringwrap">
+            <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+              <circle cx="42" cy="42" r="36" fill="none" stroke="#0A1F35" stroke-opacity="0.1" stroke-width="9"/>
+              <circle cx="42" cy="42" r="36" fill="none" stroke="#2B4EFF" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="162.9 226.2"/>
+            </svg>
+            <div class="ringc"><b>72%</b><span>of goal</span></div>
+          </div>
+          <div class="goal">
+            <h4>Daily move</h4>
+            <p><b>4,820</b> steps</p>
+            <p>6,500 goal</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Lower body strength</h3>
+          <div class="chips"><span class="chip">32 min</span><span class="chip">4 exercises</span></div>
+          <button class="cta">Start workout</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>12</b><span><i class="dot"></i>day streak</span></div>
+          <div class="stat"><b>480</b><span><i class="dot"></i>kcal burned</span></div>
+        </div>
+
+        <div class="nav"><span class="on">Today</span><span>Train</span><span>You</span></div>
+      </div>
+
+      <div>
+        <div class="sw">
+          <div class="chipc" style="background:#EEF4FF"></div>
+          <div class="role">Canvas<small>App background, every screen</small></div>
+          <div class="hex">#EEF4FF</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#FFFFFF"></div>
+          <div class="role">Surface<small>Cards, sheets, inputs</small></div>
+          <div class="hex">#FFFFFF</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#0A1F35"></div>
+          <div class="role">Ink<small>Headlines, numbers, body</small></div>
+          <div class="hex">#0A1F35</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#516A87"></div>
+          <div class="role">Muted<small>Secondary copy, captions</small></div>
+          <div class="hex">#516A87</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#2B4EFF"></div>
+          <div class="role">Action<small>Buttons, progress, active tab</small></div>
+          <div class="hex">#2B4EFF</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#16C4D6"></div>
+          <div class="role">Reward<small>Badges, streaks, milestones</small></div>
+          <div class="hex">#16C4D6</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#007E5C"></div>
+          <div class="role">Health<small>Recovery, heart rate, calories</small></div>
+          <div class="hex">#007E5C</div>
+        </div>
+        <p class="note"><b>Cobalt is action, aqua is celebration, green is body data.</b> White on cobalt hits 5.77:1. Ink on aqua hits 7.86:1, so the brightest color in the set is also the safest one to write on. The cool canvas keeps a long workout list calm instead of loud.</p>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- BERRY PUNCH -->
+  <article class="pal">
+    <header class="pal-h">
+      <h2 class="pal-name">Berry Punch</h2>
+      <p class="pal-mood">Juicy and loud, like a smoothie bar that counts your reps.</p>
+    </header>
+    <div class="grid">
+
+      <div class="phone" style="--canvas:#FFF1F6;--surface:#FFFFFF;--ink:#22101D;--sub:#7C5A70;--primary:#D6116E;--accent:#C6F24E;--health:#007C68">
+        <div class="top">
+          <div>
+            <div class="hello">Good morning</div>
+            <div class="who">Rae</div>
+          </div>
+          <div class="avatar">R</div>
+        </div>
+
+        <div class="ringrow">
+          <div class="ringwrap">
+            <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+              <circle cx="42" cy="42" r="36" fill="none" stroke="#22101D" stroke-opacity="0.1" stroke-width="9"/>
+              <circle cx="42" cy="42" r="36" fill="none" stroke="#D6116E" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="162.9 226.2"/>
+            </svg>
+            <div class="ringc"><b>72%</b><span>of goal</span></div>
+          </div>
+          <div class="goal">
+            <h4>Daily move</h4>
+            <p><b>4,820</b> steps</p>
+            <p>6,500 goal</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Lower body strength</h3>
+          <div class="chips"><span class="chip">32 min</span><span class="chip">4 exercises</span></div>
+          <button class="cta">Start workout</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>12</b><span><i class="dot"></i>day streak</span></div>
+          <div class="stat"><b>480</b><span><i class="dot"></i>kcal burned</span></div>
+        </div>
+
+        <div class="nav"><span class="on">Today</span><span>Train</span><span>You</span></div>
+      </div>
+
+      <div>
+        <div class="sw">
+          <div class="chipc" style="background:#FFF1F6"></div>
+          <div class="role">Canvas<small>App background, every screen</small></div>
+          <div class="hex">#FFF1F6</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#FFFFFF"></div>
+          <div class="role">Surface<small>Cards, sheets, inputs</small></div>
+          <div class="hex">#FFFFFF</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#22101D"></div>
+          <div class="role">Ink<small>Headlines, numbers, body</small></div>
+          <div class="hex">#22101D</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#7C5A70"></div>
+          <div class="role">Muted<small>Secondary copy, captions</small></div>
+          <div class="hex">#7C5A70</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#D6116E"></div>
+          <div class="role">Action<small>Buttons, progress, active tab</small></div>
+          <div class="hex">#D6116E</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#C6F24E"></div>
+          <div class="role">Reward<small>Badges, streaks, milestones</small></div>
+          <div class="hex">#C6F24E</div>
+        </div>
+        <div class="sw">
+          <div class="chipc" style="background:#007C68"></div>
+          <div class="role">Health<small>Recovery, heart rate, calories</small></div>
+          <div class="hex">#007C68</div>
+        </div>
+        <p class="note"><b>Fuchsia is action, lime is reward, green is body data.</b> White on fuchsia hits 5.04:1. Ink on lime hits 13.98:1, so the loudest color in the set never needs a dark overlay to stay readable. Use lime on streaks and badges only, or it stops meaning anything.</p>
+      </div>
+
+    </div>
+  </article>
+
+  <div class="close">
+    <p class="note"><b>Pick by what the app is selling.</b></p>
+    <ul class="vs">
+      <li><b>Sunrise Sprint</b> for habit-building and streaks. Warm color reads as encouragement, and marigold gives milestones somewhere to glow.</li>
+      <li><b>Deep End</b> for intervals, performance and metrics. The cool canvas keeps dense numbers quiet and makes aqua feel like a result.</li>
+      <li><b>Berry Punch</b> for social and challenge-led apps. The loudest set, and the one that makes a shared win feel like an event.</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
