@@ -4,9 +4,9 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "start": "expo start",
-    "android": "expo start  --android",
-    "ios": "expo start --ios",
+    "start": "expo start --dev-client",
+    "android": "expo start --dev-client --android",
+    "ios": "expo start --dev-client --ios",
     "build:development": "eas build --profile development",
     "build:development:android": "eas build --platform android --profile development",
     "build:development:ios": "eas build --platform ios --profile development",
@@ -19,7 +19,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@expo-google-fonts/poppins": "^0.4.1",
+    "@expo-google-fonts/fraunces": "0.4.3",
+    "@expo-google-fonts/onest": "0.4.2",
     "@expo/metro-runtime": "~58.0.17",
     "@lodev09/react-native-true-sheet": "^4.1.0",
     "@react-native-vector-icons/ionicons": "^14.0.0",

@@ -1,6 +1,6 @@
 # Fitpal mobile app
 
-The mobile app uses Expo, Expo Router, HeroUI Native, and Uniwind for Tailwind CSS v4. It loads Poppins weights 400, 500, 600, and 700 before showing the app. Ionicons come from `@react-native-vector-icons/ionicons`.
+The mobile app uses Expo, Expo Router, HeroUI Native, and Uniwind for Tailwind CSS v4. It loads Onest weights 400, 500, 600, and 700 for UI text and Fraunces 600 for display. The Deep End color tokens and fonts live in `src/global.css` as the HeroUI Native theme, with light and dark variants.
 
 ## Start the app
 

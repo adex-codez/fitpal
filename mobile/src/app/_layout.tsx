@@ -1,8 +1,9 @@
 import { useFonts } from "expo-font";
-import { Poppins_400Regular } from "@expo-google-fonts/poppins/400Regular";
-import { Poppins_500Medium } from "@expo-google-fonts/poppins/500Medium";
-import { Poppins_600SemiBold } from "@expo-google-fonts/poppins/600SemiBold";
-import { Poppins_700Bold } from "@expo-google-fonts/poppins/700Bold";
+import { Fraunces_600SemiBold } from "@expo-google-fonts/fraunces/600SemiBold";
+import { Onest_400Regular } from "@expo-google-fonts/onest/400Regular";
+import { Onest_500Medium } from "@expo-google-fonts/onest/500Medium";
+import { Onest_600SemiBold } from "@expo-google-fonts/onest/600SemiBold";
+import { Onest_700Bold } from "@expo-google-fonts/onest/700Bold";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, type JSX } from "react";
@@ -15,10 +16,11 @@ void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout(): JSX.Element | null {
   const [fontsLoaded, fontError] = useFonts({
-    Poppins_400Regular,
-    Poppins_500Medium,
-    Poppins_600SemiBold,
-    Poppins_700Bold,
+    Fraunces_600SemiBold,
+    Onest_400Regular,
+    Onest_500Medium,
+    Onest_600SemiBold,
+    Onest_700Bold,
   });
 
   useEffect(() => {
